@@ -315,3 +315,9 @@ SELECT 'Orders' AS SourceTable, * FROM Sales.Orders AS o
 UNION 
 SELECT 'OrdersArchive' AS SourceTable, * FROM Sales.OrdersArchive AS ar;
 
+/*
+Use Cases
+Combine information (UNION and UNION ALL)
+Delta detection (EXCEPT)
+Data completeness check (EXCEPT)
+*/
