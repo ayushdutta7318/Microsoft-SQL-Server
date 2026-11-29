@@ -47,3 +47,12 @@ SELECT OrderID, CreationTime, DATENAME(WEEKDAY, CreationTime) AS day_name FROM S
 SELECT OrderId, CreationTime, DATETRUNC(YEAR, CreationTime) AS trunc_year FROM Sales.Orders;
 SELECT OrderID, CreationTime, DATETRUNC(MONTH, CreationTime) AS trunc_month FROM Sales.Orders;
 SELECT OrderID, CreationTime, DATETRUNC(DAY, CreationTime) AS trunc_date FROM Sales.Orders;
+
+-- EOMONTH() - Returns end date of the month, eg 30, 31, 28
+SELECT OrderID, CreationTime, EOMONTH(CreationTime) AS End_of_month FROM Sales.Orders;
+
+-- How Many orders were placed each year?
+SELECT YEAR(OrderDate) AS Yr, COUNT(*) AS Numoforder FROM Sales.Orders GROUP BY YEAR(OrderDate);
+
+-- Show orders placed in the month of feb
+SELECT DATENAME(MONTH, OrderDate) AS month_name, SUM(Sales) AS total_sales_feb FROM Sales.Orders WHERE MONTH(OrderDate) = 2 GROUP BY DATENAME(MONTH, OrderDate);
