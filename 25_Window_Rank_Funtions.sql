@@ -151,3 +151,16 @@ Sales		Dist
 30			1.0
 */
 
+-- find the products that fall in the first 40% of the prices
+SELECT
+*
+FROM (
+	SELECT
+		Product,
+		Price,
+		CUME_DIST() OVER(ORDER BY Price DESC) cd_rank
+	FROM Sales.Products
+)t WHERE cd_rank <=0.4;
+
+--NOTE: Frame is not allowed in window ranking functions. 
+--NOTE: Only NTILE(n) has an expression
