@@ -99,5 +99,5 @@ SELECT
 FROM Sales.Products
 WHERE Price > (SELECT AVG(Price) FROM Sales.Products);
 
---WHERE Clause: IN, ANY, ALL, 
+--WHERE Clause: IN, ANY, ALL, LIKE, BETWEEN, AND, OR, NOT
 
