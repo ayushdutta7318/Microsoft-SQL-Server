@@ -76,5 +76,57 @@ Physical Data Mart:
 
 
 Temporary Table:
+1. What is a Temporary Table in MS SQL Server?
+
+A temporary table is a table used to store data temporarily while executing SQL queries.
+
+--Stores intermediate results for further processing.
+--Created in the tempdb system database.
+--Automatically deleted when its scope or session ends.
+--Commonly used in ETL processes and complex SQL queries.
+
+SYNTAX:
+1. 
+	CREATE TABLE #TempOrders (
+    OrderID INT,
+    CustomerID INT,
+    Sales DECIMAL(10,2)
+);
+	INSERT INTO #TempOrders
+	SELECT OrderID, CustomerID, Sales
+	FROM Sales.Orders;
+
+2.
+	SELECT OrderID, CustomerID, Sales
+	INTO #TempOrders
+	FROM Sales.Orders;
 */
 
+SELECT
+*
+INTO #temp_orders
+FROM Sales.Orders;
+
+SELECT
+*
+FROM dbo.#temp_orders;
+
+--from above we can delete or update whatever we want as it is a temporary table
+DELETE FROM #temp_orders
+WHERE OrderStatus = 'Delivered'
+
+SELECT
+*
+FROM dbo.#temp_orders;
+
+--now store above result into Sales Schema
+SELECT
+*
+INTO Sales.orders_test
+FROM dbo.#temp_orders
+
+SELECT
+*
+FROM Sales.orders_test;
+
+-- As soon as we close SSMS, temporary table is lost, hence we have assigned it to Sales Schema
