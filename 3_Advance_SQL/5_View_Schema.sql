@@ -59,3 +59,47 @@ GO
 SELECT
 *
 FROM Sales.sales_view;
+
+/*
+use case: data security
+we can hide coln and row
+*/
+
+--SQL TASK
+
+--Provide a view for the EU Sales Team that combines details from all tables and excludes data related to the USA.
+
+DROP VIEW IF EXISTS Sales.customer_germany;
+GO
+CREATE VIEW Sales.customer_germany AS
+(
+SELECT
+	o.OrderID,
+	o.OrderDate,
+	c.CustomerID,
+	c.Country,
+	p.Product,
+	e.FirstName employee_name
+FROM Sales.Orders o
+LEFT JOIN Sales.Customers c
+	ON o.CustomerID = c.CustomerID
+LEFT JOIN Sales.Products p
+	ON o.ProductID = p.ProductID
+LEFT JOIN Sales.Employees e
+	ON o.SalesPersonID = e.EmployeeID
+WHERE c.Country != 'USA'
+)
+GO
+
+
+SELECT
+*
+FROM Sales.customer_germany;
+
+/*
+use case: cconvert in different languages
+
+use case: data mart in data warehouse:
+A Data Mart is a smaller, specialized part of a Data Warehouse that contains data related to a specific department, team, or business function.
+*/
+
