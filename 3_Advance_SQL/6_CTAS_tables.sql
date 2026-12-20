@@ -130,3 +130,21 @@ SELECT
 FROM Sales.orders_test;
 
 -- As soon as we close SSMS, temporary table is lost, hence we have assigned it to Sales Schema
+
+--HOW Temporary tables work behind the scenes: Notes
+
+/*
+Use case of Temporary Table:
+
+1. ETL: Extraction of real data from original table into temporary table, tranformation asper our need,
+and finally load.
+
+Feature			Subquery					CTE									TMP											CTAS					View
+Storage			Memory						Memory								Disk										Disk					No Storage
+Lifetime		Temporary					Temporary							Temporary									Permanent				Permanent
+When Deleted	End of Query				End of Query						End of Session								DDL - DROP				DDL - DROP
+Scope			Single Query				Single Query						Multiple Queries							Multiple Queries		Multiple Queries
+Reusability		Limited (1 Place - 1 Query)	Limited (Multiple Places - 1 Query)	Medium (Multiple Queries During Session)	High (Multiple Queries)	High (Multiple Queries)
+Up to date		always						always								never										never					always
+*/
+
