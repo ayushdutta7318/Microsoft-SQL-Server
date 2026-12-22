@@ -22,6 +22,8 @@ BEGIN
     -- SQL Statements
 END;
 
+EXEC Procedure_Name;
+
 
 Stored Procedure VS Python Code:
 Feature	                Stored Procedure (SQL Server)	                        Python Code
@@ -70,7 +72,19 @@ FROM Sales.Orders o
 LEFT JOIN Sales.Customers c
     ON o.CustomerID = c.CustomerID
 WHERE c.Country = 'USA'
-GROUP BY c.Country
+GROUP BY c.Country;
+
+-- Find Total number of orders and sales for USA
+
+SELECT
+    c.Country,
+    COUNT(o.OrderID) total_orders,
+    SUM(o.Sales) total_sales
+FROM Sales.Orders o
+LEFT JOIN Sales.Customers c
+     ON c.CustomerID = o.CustomerID
+WHERE c.Country = 'USA'
+GROUP BY c.Country;
 
 END;
 GO
@@ -128,3 +142,6 @@ END;
 GO 
 
 EXEC fetch_german @Country = 'Germany';
+
+-- Stored Procedure: Multiple Statements: Above in usa_details procedure
+
