@@ -33,7 +33,6 @@ BEGIN
 IF EXISTS (SELECT 1 FROM Sales.Customers WHERE Score IS NULL AND Country = @Country)
 BEGIN
     PRINT('Updating the null value to 0')
-
     UPDATE Sales.Customers
     SET Score = 0
     WHERE Score IS NULL AND Country = @Country;
@@ -47,14 +46,16 @@ END
 
 
 SELECT
-    c.Country,
-    COUNT(*) us_orders,
-    AVG(COALESCE(c.Score, 0)) avg_usa_score
+    @total_customer = COUNT(*),
+    @avg_score = AVG(Score) 
 FROM Sales.Orders o
 LEFT JOIN Sales.Customers c
     ON o.CustomerID = c.CustomerID
-WHERE c.Country = 'USA'
+WHERE c.Country = @Country
 GROUP BY c.Country;
+
+PRINT 'Total Customers from ' + @Country + ':' + CAST(@total_customer AS NVARCHAR);
+PRINT 'Average Score from ' + @Country + ':' + CAST(@avg_score AS NVARCHAR);
 
 -- Find Total number of orders and sales for USA
 
@@ -65,7 +66,7 @@ SELECT
 FROM Sales.Orders o
 LEFT JOIN Sales.Customers c
      ON c.CustomerID = o.CustomerID
-WHERE c.Country = 'USA'
+WHERE c.Country = @Country
 GROUP BY c.Country;
 
 END;
