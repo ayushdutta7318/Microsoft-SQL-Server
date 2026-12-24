@@ -34,5 +34,59 @@ BALANCE TREE: in notes
 SYNTAX:
 CREATE INDEX IndexName
 ON TableName (ColumnName);
+
+Clustered  index is automatically created on primary key
 */
+USE SalesDB;
+--1.
+
+SELECT
+*
+INTO Sales.DBCustomers
+FROM Sales.Customers;
+
+--2.
+CREATE CLUSTERED INDEX idx_DBCustomers_CustomerID
+ON Sales.DBCustomers (CustomerID);
+
+--NOTE: only 1 clustered idx can be created per table
+CREATE CLUSTERED INDEX idx_DB_Customers_FirstName
+ON Sales.DBCustomers (FirstName)
+
+--2. let's drop existing cluster index
+DROP INDEX idx_DBCustomers_CustomerID ON Sales.DBCustomers
+
+--3. let's stick with customerID idx
+DROP INDEX idx_DB_Customers_FirstName ON Sales.DBCustomers 
+
+--4. create non clustered index on lastname
+CREATE INDEX idx_DBCustomers_LastName 
+ON Sales.DBCustomers (LastName)
+
+--5. Composite index: index with multiple columns. so far we created index onnly on 1 column
+SELECT
+*
+FROM Sales.DBCustomers
+WHERE Country = 'USA' AND Score > 500;
+
+CREATE INDEX idx_DBCustomers_CountryScore
+ON Sales.DBCustomers (Country, Score);
+
+--order must be as on line # 70, first country then score, else you wont be able to use it
+
+SELECT
+*
+FROM Sales.DBCustomers
+WHERE Score > 500;
+
+SELECT
+*
+FROM Sales.DBCustomers
+WHERE Country = 'USA';
+
+/*
+If we have index on 4 coln: A B C D;
+and we target directly col D, Index wont be used
+*/
+
 
