@@ -67,7 +67,52 @@ Columnstore: Efficiently processes selected columns across large numbers of rows
 This makes columnstore indexes especially useful for data warehouses, reporting, and analytical queries.
 
 SYNTAX of ColumnStore:
+
 CREATE CLUSTERED COLUMNSTORE INDEX IndexName
 ON TableName;
 */
+USE SalesDB;
 
+--1. create column store index
+
+CREATE CLUSTERED COLUMNSTORE INDEX idx_DBCustomer
+ON Sales.DBCustomers;
+
+--2. dropping prev. index as one table = one clustered index
+DROP INDEX idx_DBCustomers_CustomerID ON Sales.DBCustomers;
+
+
+--3. creating nonclustered index
+CREATE NONCLUSTERED COLUMNSTORE INDEX idx_DBCustomer_FirstName
+ON Sales.DBCustomers (FirstName);
+
+--4. delete prev. column store as one columnstore per table
+DROP INDEX idx_DBCustomer ON Sales.DBCustomers;
+
+/*
+Previously, we studied, COLUMNSTORE compresses segment per column, so it occupies less storage than heap and ROWSTORE INDEX. lets check
+*/
+USE EmployeeDB;
+--HEAP
+SELECT
+*
+INTO dbo.Employees_copy
+FROM dbo.Employees;
+
+--RowStore
+SELECT
+*
+INTO dbo.Employees_RS
+FROM dbo.Employees;
+
+CREATE CLUSTERED INDEX idx_dboEmployees_RS
+ON dbo.Employees_RS (EmployeeID, PhoneNumber);
+
+--ColumnStore
+SELECT
+*
+INTO dbo.Employees_CS
+FROM dbo.Employees;
+
+CREATE CLUSTERED COLUMNSTORE INDEX idx_dboEmployees_CS
+ON dbo.Employees_CS;
