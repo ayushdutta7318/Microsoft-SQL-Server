@@ -55,3 +55,46 @@ Because reading a large portion of the index may be more efficient than performi
 */
 
 -- Execution Plan: Heap V/S Clustered Index
+
+--1. Directly executing query, works in 3 steps, table scan sorting then select
+SELECT
+*
+FROM Sales.OrdersArchive
+ORDER BY Sales;
+
+--2. Creting index on it
+CREATE CLUSTERED INDEX idx_Sales_OrdersArchive
+ON Sales.OrdersArchive (OrderID);
+
+SELECT
+*
+FROM Sales.OrdersArchive
+ORDER BY Sales;
+
+--As we can see estimated CPU and I/O cost are less
+
+--EXECUTION PLAN: NON Clustered Index
+
+--1. HEAP:
+DROP INDEX idx_Sales_OrdersArchive
+ON Sales.OrdersArchive;
+
+SELECT
+*
+FROM Sales.Orders;
+--WHERE OrderID = 3;
+
+--2. With nonclustered index
+DROP INDEX idx_Sales_Orders
+ON Sales.Orders;
+
+CREATE NONCLUSTERED INDEX idx_Sales_Orders
+ON Sales.Orders (OrderID);
+
+SELECT
+*
+FROM Sales.Orders
+WHERE OrderID = 3;
+
+--INDEX SEEK: a search within an index retrieving only specific row
+
