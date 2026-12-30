@@ -6,6 +6,8 @@ SQL Server primarily uses three physical join operators to combine data from mul
 Nested Loops Join
 Hash Match Join
 Merge Join
+
+
 1. Nested Loops Join
 
 A Nested Loops Join compares rows from one input with matching rows from another input.
@@ -68,7 +70,27 @@ SELECT
 	p.Product,
 	SUM(o.Sales) total_sales
 FROM Sales.Orders o
-JOIN Sales.Products p
+LEFT JOIN Sales.Products p --WITH (FORCESEEK) creates conflict: FORCESEEK asks SQL Server to use Index Seek
 	ON o.ProductID = p.ProductID
 GROUP BY Product
-OPTION (MERGE JOIN);
+OPTION (HASH JOIN);
+
+SELECT
+	p.Product,
+	SUM(o.Sales) total_sales
+FROM Sales.Orders o
+LEFT JOIN Sales.Products p WITH (INDEX(idx_Sales_Products)) 
+	ON o.ProductID = p.ProductID
+GROUP BY Product;
+--OPTION (HASH JOIN);
+
+--Use Hints only if there is an emergency
+
+/*
+Indexing Strategy:
+
+1. Dont use over indexing -> it slows down write performace, bcz index has to be changed everytime we insert, delete, update values
+
+2. Too many indexes confuses the execution plan
+*/
+
