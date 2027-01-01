@@ -86,11 +86,5 @@ GROUP BY Product;
 
 --Use Hints only if there is an emergency
 
-/*
-Indexing Strategy:
 
-1. Dont use over indexing -> it slows down write performace, bcz index has to be changed everytime we insert, delete, update values
-
-2. Too many indexes confuses the execution plan
-*/
 
