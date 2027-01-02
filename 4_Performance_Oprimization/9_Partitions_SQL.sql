@@ -33,7 +33,7 @@ ALTER DATABASE SalesDB ADD FILEGROUP FG_2024;
 ALTER DATABASE SalesDB ADD FILEGROUP FG_2025;
 ALTER DATABASE SalesDB ADD FILEGROUP FG_2026;
 
---Note: we can removce file group
+--Note: we can remove file group
 ALTER DATABASE SalesDB REMOVE FILEGROUP FG_2024;
 
 --list of all file groups
@@ -147,5 +147,41 @@ SELECT
 *
 INTO Sales.Orders_NoPartition
 FROM Sales.Orders_Partitioned;
+
+--compare execution plan
+--1. partitioned table
+
+SELECT
+*
+FROM Sales.Orders_Partitioned
+WHERE OrderDate = '2026-12-01';--actual rows read = 1
+
+--2. no partitioned table
+SELECT
+*
+FROM Sales.Orders_NoPartition
+WHERE OrderDate = '2026-12-01';--actual rows read = 4
+
+--Performance inprovement tips:
+
+/*
+1. Dont fetch all columns
+
+2. Avoid unnecessary DISTINCT and ORDER BY
+
+3. Limit number of rows by using TOP.
+
+4. Create non clustered index for where clause
+
+5. Avoid using functions in where clause, we can use LIKE
+
+6. Avoid using leading wildcards in LIKE.
+
+7. Use INNER JOIN when possible.
+
+8. Index the column in ON clause in JOINS
+
+9. Filter before joining (Use SUBQUERY)
+*/
 
 
